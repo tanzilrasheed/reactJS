@@ -1,24 +1,22 @@
-import { useState } from "react";
+import TodoContainer from "./components/TodoContainer";
 
 function App() {
-  let listItems = [
-    "do exercise", 
-    "don't do exercise", 
-    "you should do exercise"
-  ]
-  function kuchBhi() {
-    return <li></li>
-  }
-  return (
-    <>
-    <ul>
-      <p>this is my todo</p>
-      {listItems.map(function(task) {
-        return <li>{task}</li>
-      })}
-    </ul>
-    </>
-  )
+    return (
+        <>
+        <h1 style={{textAlign: "center"}}>TODO LIST</h1>
+        <div style={{width: "50%", margin: "auto", padding: "10px", border: "solid", height: "70vh"}}>
+            <div style={{display: "flex"}}>
+                <input 
+                    type="text" 
+                    placeholder="write a new task..." 
+                    style={{height: "30px", width: "100%", marginRight: "5px"}}
+                />
+                <button>Add</button>
+            </div>
+            <TodoContainer />
+        </div>
+        </>
+    )
 }
 
 export default App;
